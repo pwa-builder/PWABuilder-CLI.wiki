@@ -9,3 +9,5 @@
 &nbsp;&nbsp;[[Access Rules in iOS]]
 
 &nbsp;&nbsp;[[Access Rules in Windows]]
+
+[[How do I access Platform APIs from each platform]]
