@@ -73,7 +73,7 @@ To import scripts into the hosted web content:
     "mjs_import_scripts": [
       { "src": "js/alerts.js" },
       { "src": "http://yoursite.com/js/app/contacts.js" },
-      { "src": "http://js/camera.js", "match": "http://yoursite.com/profile/*" },
+      { "src": "js/camera.js", "match": "http://yoursite.com/profile/*" },
       ...
     ]
   }
