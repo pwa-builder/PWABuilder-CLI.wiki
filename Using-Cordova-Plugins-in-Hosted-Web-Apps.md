@@ -353,4 +353,5 @@ Here's a quick list of steps to start playing with this feature.
 
   > Regardless, you should always wait until the **deviceready** event is fired before using a plugin. This is always the case with Cordova, so this is just a reminder that the same applies in this case.
 
-1. Run the scripts for each of the platforms that you generated.
+1. Test the app in each of the platforms that you generated.
+  ![Dialog plugin running in all platforms](images/plugin-quickstart-allplatforms.png)
