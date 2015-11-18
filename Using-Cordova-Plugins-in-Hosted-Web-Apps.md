@@ -1,5 +1,5 @@
 ** PRELIMINARY INFORMATION **  
-The following describes features that are still under development and may  change. See the [Quick Start](#quick-start) section for information on how to start testing these features.
+The following describes features that are still under development and may change. See the [Quick Start](#quick-start) section for information on how to start testing these features.
 
 ## Table of Contents
 - [Using Plugins](#using-plugins)  
@@ -102,9 +102,10 @@ Client mode is enabled by adding an **mjs_cordova** section to the manifest and 
 ```
 
 Some advantages of client mode include:
-- Avoids versioning conflicts between the injected Cordova runtime and plugin script by ensuring that they match the native code embedded in the app package
+- Avoids versioning conflicts between the native code embedded in the app package and the injected Cordova runtime and plugin scripts
 - Faster load times since scripts are injected without additional round trips to the server
 - Does not require ownership of a site in order to use plugins (for example, in mashup apps)
+- Scripts and plugins are supported in pages that define a Content Security Policy (CSP)
 
 ### Server Mode
 In server mode, the **cordova.js** file and the plugin interface script files are downloaded from the server along with the rest of the app's content. To use it, you only need to deploy the plugin interface scripts and the **cordova.js** and **cordova-plugins.js** file for each platform to the server. No changes are necessary to the site in this mode either. Even though the script content is retrieved from the server, all the scripts are injected by the app.
@@ -113,7 +114,9 @@ Since the Cordova files are different for each platform, the app needs to retrie
 
 To make it easier to package the scripts and deploy them to the site, you can use the [Script Export Tool](ADD LINK TO TOOL) to extract the necessary files. When you point this tool to a Cordova app, it copies all the script files that need to be deployed to the server, creating the necessary folder structure and renaming each platform-specific file appropriately. You can then simply copy the output of the tool to your site.
 
-Server mode is enabled by adding an **mjs_cordova** section to the manifest and setting the **plugin_mode** to _server_. In addition, you need to specify a **base_url** setting with the virtual path to the Cordova and plugin files in the site.
+> **Note:** The Script Export Tool has not been released yet. The link will be updated once the tool is published.
+
+Server mode is enabled by adding an **mjs_cordova** section to the manifest and setting the **plugin_mode** to _server_. In addition, you need to specify a **base_url** setting with the virtual path to the Cordova and plugin files in the site. Note that the Content Security Policy (CSP) of the site must allow scripts from the origin specified in the base_url setting.
 
 ``` JSON
 "mjs_cordova": {
@@ -157,7 +160,9 @@ An optional **match** attribute that contains one or more URL matching expressio
 ```
 
 ## Enabling API Access
-API access must be enabled for a page before it can use an API, whether it's the Cordova runtime or, in the case of Windows 10 apps, the Windows Runtime.
+API access must be enabled for a page before it can use an API, whether it's the Cordova runtime or, in the case of Windows 10 hosted web apps, the Windows Runtime.
+
+> **Note:** All mentions in the following content to the **windows10** platform refer to Windows 10 hosted web apps.
 
 For Cordova apps, enabling API access ensures that Cordova and the plugin interface scripts are injected into a page. The **mjs_api_access**  section of the manifest controls which pages load the Cordova runtime environment. It contains a list of URL matching rules and the type of runtime access allowed for each rule.
 
@@ -185,7 +190,7 @@ Since the **mjs_api_access** section of the manifest is used for different platf
 
 For Cordova apps, specifying the _cordova_ access type will ensure that the Cordova runtime environment is available in any matching page.
 
-Windows 10 hosted web applications access the Windows Runtime by specifying _all_ or _allowForWeb_ access types. For more information, see [INSERT LINK HERE].
+Windows 10 hosted web apps access the Windows Runtime by specifying _all_ or _allowForWeb_ access types. For more information, see [Create hosted web apps](https://msdn.microsoft.com/en-us/library/windows/apps/dn705792.aspx).
 
 A _none_ access type in a rule is used to deny API access to a matching set of pages and is compatible with all platforms. This access type is useful when granting API access to a wide range of pages with one rule, and then having a second, more specific rule that uses the _none_ access type to restrict access for a subset of pages in the first range.
 
