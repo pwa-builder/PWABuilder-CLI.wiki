@@ -116,7 +116,7 @@ To make it easier to package the scripts and deploy them to the site, you can us
 
 > **Note:** The Script Export Tool has not been released yet. The link will be updated once the tool is published.
 
-Server mode is enabled by adding an **mjs_cordova** section to the manifest and setting the **plugin_mode** to _server_. In addition, you need to specify a **base_url** setting with the virtual path to the Cordova and plugin files in the site. Note that the Content Security Policy (CSP) of the site must allow scripts from the origin specified in the base_url setting.
+Server mode is enabled by adding an **mjs_cordova** section to the manifest and setting the **plugin_mode** to _server_. In addition, you need to specify a **base_url** setting with the virtual path to the Cordova and plugin files in the site. Note that the Content Security Policy (CSP) of the hosted site must allow scripts from the origin specified in the base_url setting.
 
 ``` JSON
 "mjs_cordova": {
@@ -134,7 +134,7 @@ Imported scripts are scripts that you configure in the app's manifest and are in
 
 Having the app control the injection of these scripts allows including app-specific code in a page without having to make any changes to the site, which always serves the same content and remains agnostic to the type of client.
 
-They are also particularly useful during development since the developer of the hosted app may not necessarily have control over the site’s content, which might be managed by a different person, team, or organization. In this scenario, adding scripts needed by the app to a page or updating existing scripts can cause friction if you need to ask the site’s owner to do it. If needed, once an app is ready to be published, any imported scripts in the manifest can be disabled and the site changed to load the script from its pages instead. It's worth noting that imported scripts do not necessarily need to be loaded from the app package. They can also be referenced via URLs and hosted remotely, thus sharing the same benefits of other hosted web content.
+They are also particularly useful during development since the developer of the hosted app may not necessarily have control over the site’s content, which might be managed by a different person, team, or organization. In this scenario, adding scripts needed by the app to a page or updating existing scripts can cause friction if you need to ask the site’s owner to apply these changes. If needed, once an app is ready to be published, any imported scripts in the manifest can be disabled and the site changed to load the script from its pages instead. It's worth noting that imported scripts do not necessarily need to be loaded from the app package. They can also be referenced via URLs and hosted remotely, thus sharing the same benefits of other hosted web content.
 
 To import a script into one or more pages, it should be added to the **mjs_import_scripts** section of the manifest. Each entry needs to specify a **src** attribute with the path of the script relative to the **_www_** folder of the Cordova app (e.g. **_"js/alerts.js"_**) or a full URL to a server hosted script (e.g. **_"http:<span></span>//yourdomain.com/scripts/alerts.js"_**). If the **src** attribute specifies a relative path, it is interpreted as an app relative path and the corresponding script file needs to be copied to the correct location in the project so that it can be packaged with the app.
 
