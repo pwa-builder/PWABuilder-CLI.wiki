@@ -259,7 +259,7 @@ The following API access rules enable the Cordova runtime for all pages in '_htt
 ...
 ```
 
-### Quick Start
+## Quick Start
 
 Here's a quick list of steps to start playing with this feature.
 > **Note:** The plugin support is part of [ManifoldCordova](https://github.com/manifoldjs/ManifoldCordova) (cordova-plugin-hostedwebapp), so the following information applies to Cordova projects in general. You can also generate a project with [ManifoldJS](https://github.com/manifoldjs/ManifoldJS) and work in its **_cordova_** folder, in which case you should skip the first three steps.
