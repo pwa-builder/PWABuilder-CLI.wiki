@@ -10,6 +10,6 @@
 
 &nbsp;&nbsp;[[Access Rules in Windows]]
 
-[[How do I access Platform APIs from each platform]]
+[[Accessing Platform APIs]]
 
-&nbsp;&nbsp;[[Using Cordova Plugins in Hosted Web Apps]]
+&nbsp;&nbsp;[[Using Cordova Plugins]]
