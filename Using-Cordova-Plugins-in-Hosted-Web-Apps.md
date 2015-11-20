@@ -108,7 +108,7 @@ Some advantages of client mode include:
 - Scripts and plugins are supported in pages that define a Content Security Policy (CSP)
 
 ### Server Mode
-In server mode, the **cordova.js** file and the plugin interface script files are downloaded from the server along with the rest of the app's content. To use it, you only need to deploy the plugin interface scripts and the **cordova.js** and **cordova-plugins.js** file for each platform to the server. No changes are necessary to the site in this mode either. Even though the script content is retrieved from the server, all the scripts are injected by the app.
+In server mode, the **cordova.js** file and the plugin interface script files are downloaded from the server along with the rest of the app's content. To use it, you only need to deploy the plugin interface scripts and the **cordova.js** and **cordova-plugins.js** file for each platform to the server. No changes to the site are necessary in this mode either. Even though the script content is retrieved from the server, all the scripts are injected by the app.
 
 Since the Cordova files are different for each platform, the app needs to retrieve the correct set of files. This feature is implemented in a way that doesn't require the server to perform platform detection to serve the appropriate files. Instead, this is handled by the app itself provided the Cordova files on the server are renamed to specify the platform in their names so that **cordova.js** and **cordova_plugins.js** become, in the case of Android for example, **cordova-android.js** and **cordova_plugins-android.js** respectively. The plugin interface scripts are platform independent and can remain unchanged, though not all platforms will necessarily use the same scripts.
 
@@ -116,7 +116,7 @@ To make it easier to package the scripts and deploy them to the site, you can us
 
 > **Note:** The Script Export Tool has not been released yet. The link will be updated once the tool is published.
 
-Server mode is enabled by adding an **mjs_cordova** section to the manifest and setting the **plugin_mode** to _server_. In addition, you need to specify a **base_url** setting with the virtual path to the Cordova and plugin files in the site. Note that the Content Security Policy (CSP) of the hosted site must allow scripts from the origin specified in the base_url setting.
+Server mode is enabled by adding an **mjs_cordova** section to the manifest and setting the **plugin_mode** to _server_. In addition, you need to specify a **base_url** setting with the virtual path to the Cordova and plugin files in the site. Note that the Content Security Policy (CSP) of the hosted site must allow scripts from the origin specified in the **base_url** setting.
 
 ``` JSON
 "mjs_cordova": {
@@ -264,7 +264,7 @@ The following API access rules enable the Cordova runtime for all pages in '_htt
 Here's a quick list of steps to start playing with this feature.
 > **Note:** The plugin support is part of [ManifoldCordova](https://github.com/manifoldjs/ManifoldCordova) (cordova-plugin-hostedwebapp), so the following information applies to Cordova projects in general. You can also generate a project with [ManifoldJS](https://github.com/manifoldjs/ManifoldJS) and work in its **_cordova_** folder, in which case you should skip the first three steps.
 
-1. Create a new Cordova project
+1. Create a new Cordova project.
   ```
   cordova create pluginDemo
   ```
@@ -321,7 +321,7 @@ Here's a quick list of steps to start playing with this feature.
   }
   ```
 
-  > **Note:** The configuration above enables client plugin mode, which is the easiest to start playing with since it doesn't require deploying any scripts to the server. To test "server" plugin mode, you need to copy the Cordova files and plugin scripts to the hosted web site and include the base_url setting in the configuration with the path to the Cordova files in the site.
+  > **Note:** The configuration above enables client plugin mode, which is the easiest to start playing with since it doesn't require deploying any scripts to the server. To test "server" plugin mode, you need to copy the Cordova files and plugin scripts to the hosted web site and include the **base_url** setting in the configuration with the path to the Cordova files in the site.
 
   > In this configuration, Cordova is enabled in all pages. A more restrictive match expression can be specified to enable the Cordova runtime only in specific pages.
 
