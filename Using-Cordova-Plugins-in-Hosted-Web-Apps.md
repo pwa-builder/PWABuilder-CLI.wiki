@@ -171,7 +171,7 @@ For Cordova apps, enabling API access ensures that Cordova and the plugin interf
 "mjs_api_access": [
   { "match": "http://shiftr.azurewebsites.net/*", "access": "cordova", "platform": "ios;windows;android" },
   { "match": "https://github.com/*", "access": "Cordova", "platform": "android;ios;windows" },
-  { "match": "*://shiftr.azurewebsites.net/*", "access": "allowForWeb", "platform": "windows10" }
+  { "match": "*://shiftr.azurewebsites.net/*", "access": "allowForWebOnly", "platform": "windows10" }
 ]
 ...
 ```
@@ -183,14 +183,14 @@ The **access** attribute specifies the type of API access enabled by a rule. Cur
 Platform                | API Access Types
 ------------------------|----------------------------
 ios, android, windows   | _cordova_
-windows10               | _all_, _allowForWeb_
+windows10               | _all_, _allowForWebOnly_
 all platforms           | _none_
 
-Since the **mjs_api_access** section of the manifest is used for different platforms, some of which are not Cordova-based, it may contain rules that are not compatible across all platforms. Therefore, rules typically include a **platform** attribute listing the platforms for which they apply. Moreover, a rule can only specify an access type that is compatible with every platform in its **platform** attribute. For example, the _cordova_ access type is only compatible with the **ios**, **android**, and **windows** platforms, which can all share the same rule. However, the same rule cannot specify the **windows10** platform. Similarly, a rule can specify _all_ or _allowForWeb_ access, but it can only target the **windows10** platform.
+Since the **mjs_api_access** section of the manifest is used for different platforms, some of which are not Cordova-based, it may contain rules that are not compatible across all platforms. Therefore, rules typically include a **platform** attribute listing the platforms for which they apply. Moreover, a rule can only specify an access type that is compatible with every platform in its **platform** attribute. For example, the _cordova_ access type is only compatible with the **ios**, **android**, and **windows** platforms, which can all share the same rule. However, the same rule cannot specify the **windows10** platform. Similarly, a rule can specify _all_ or _allowForWebOnly_ access, but it can only target the **windows10** platform.
 
 For Cordova apps, specifying the _cordova_ access type will ensure that the Cordova runtime environment is available in any matching page.
 
-Windows 10 hosted web apps access the Windows Runtime by specifying _all_ or _allowForWeb_ access types. For more information, see [Create hosted web apps](https://msdn.microsoft.com/en-us/library/windows/apps/dn705792.aspx).
+Windows 10 hosted web apps access the Windows Runtime by specifying _all_ or _allowForWebOnly_ access types. For more information, see [Create hosted web apps](https://msdn.microsoft.com/en-us/library/windows/apps/dn705792.aspx).
 
 A _none_ access type in a rule is used to deny API access to a matching set of pages and is compatible with all platforms. This access type is useful when granting API access to a wide range of pages with one rule, and then having a second, more specific rule that uses the _none_ access type to restrict access for a subset of pages in the first range.
 
@@ -233,7 +233,7 @@ The following API access rule enables access to custom C# or C++ code in the app
 ``` JSON
 ...
 "mjs_api_access": [
-  { "match": "https://shiftr.azurewebsites.net/*", "access": "allowForWeb", "platform": "windows10" }
+  { "match": "https://shiftr.azurewebsites.net/*", "access": "allowForWebOnly", "platform": "windows10" }
 ]
 ...
 ```
