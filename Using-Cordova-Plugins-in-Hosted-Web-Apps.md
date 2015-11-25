@@ -27,7 +27,7 @@ Taking advantage of plugins in a Cordova-based hosted web app is very simple and
   {
     ...
     "mjs_api_access": [
-      { "match": "http://yoursite.com/path1/*", "platform": "android;ios;windows", "access": "cordova" },
+      { "match": "http://yoursite.com/path1/*", "platform": "android,ios,windows", "access": "cordova" },
       { "match": "*://yoursite.com/path2/profile.html", "platform": "windows", "access": "cordova" }
       ...
     ]
@@ -169,8 +169,8 @@ For Cordova apps, enabling API access ensures that Cordova and the plugin interf
 ``` JSON
 ...
 "mjs_api_access": [
-  { "match": "http://shiftr.azurewebsites.net/*", "access": "cordova", "platform": "ios;windows;android" },
-  { "match": "https://github.com/*", "access": "Cordova", "platform": "android;ios;windows" },
+  { "match": "http://shiftr.azurewebsites.net/*", "access": "cordova", "platform": "ios,windows,android" },
+  { "match": "https://github.com/*", "access": "Cordova", "platform": "android,ios,windows" },
   { "match": "*://shiftr.azurewebsites.net/*", "access": "allowForWebOnly", "platform": "windows10" }
 ]
 ...
@@ -213,7 +213,7 @@ The following API access rule enables the Cordova runtime environment in all pag
 ``` JSON
 ...
 "mjs_api_access": [
-  { "match": "*", "access": "cordova", "platform": "ios;windows;android" }
+  { "match": "*", "access": "cordova", "platform": "ios,windows,android" }
 ]
 ...
 ```
@@ -223,7 +223,7 @@ The following API access rule enables the Cordova runtime environment to pages i
 ``` JSON
 ...
 "mjs_api_access": [
-  { "match": "*//shiftr.azurewebsites.net/*", "access": "cordova", "platform": "ios;windows;android" }
+  { "match": "*//shiftr.azurewebsites.net/*", "access": "cordova", "platform": "ios,windows,android" }
 ]
 ...
 ```
@@ -253,8 +253,8 @@ The following API access rules enable the Cordova runtime for all pages in '_htt
 ``` JSON
 ...
 "mjs_api_access": [
-     { "match": "https://github.com/*", "access": "Cordova", "platform": "android;ios;windows" },
-     { "match": "https://github.com/strongloop/express/*", "access": "none", "platform": "ios;windows" }
+     { "match": "https://github.com/*", "access": "Cordova", "platform": "android,ios,windows" },
+     { "match": "https://github.com/strongloop/express/*", "access": "none", "platform": "ios,windows" }
 ]
 ...
 ```
