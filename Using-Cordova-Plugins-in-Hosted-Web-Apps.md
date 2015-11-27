@@ -1,6 +1,3 @@
-** PRELIMINARY INFORMATION **  
-The following describes features that are still under development and may change. See the [Quick Start](#quick-start) section for information on how to start testing these features.
-
 ## Table of Contents
 - [Using Plugins](#using-plugins)  
 - [Plugin Modes](#plugin-modes)  
@@ -9,18 +6,14 @@ The following describes features that are still under development and may change
 - [Quick Start](#quick-start)
 
 ## Using Plugins
-Plugins allow you to extend your hosted web app to take advantage of native device capabilities.
+Plugins allow you to extend your hosted web app to take advantage of native device capabilities. Using plugins in a Cordova-based hosted web app is very simple and requires few steps.
 
-Using plugins requires updating the manifest to enable API access in your hosted web app. This injects Cordova and the plugin interface scripts into the pages of a hosted site.
-
-Taking advantage of plugins in a Cordova-based hosted web app is very simple and requires few steps.
-
-- Add one or more Cordova plugins to the app. For example:
+- Add one or more Cordova plugins to the app. The Cordova platform offers a wide range of [plugins](http://cordova.apache.org/plugins/) to choose from. For example:
   ```
   cordova plugin add cordova-plugin-camera cordova-plugin-dialogs
   ```
 
-  The Cordova platform offers a wide range of [plugins](http://cordova.apache.org/plugins/) to choose from.
+  > **Note:** The app should already include the [Hosted Web App](https://github.com/manifoldjs/ManifoldCordova) plugin, which is the case for apps created with [ManifoldJS](https://github.com/manifoldjs/ManifoldJS). If you start with a "plain" Cordova app, you should also add **cordova-plugin-hostedwebapp** and a W3C app manifest. For more information, see the [Quick Start](#quick-start) section.  
 
 - Update the app's W3C manifest to enable API access and inject the Cordova runtime environment into one or more pages of the hosted web app.
   ```
@@ -91,7 +84,7 @@ There are two different modes for injecting plugin code into the pages of a host
 ### Client Mode
 In client mode, the **cordova.js** file and the plugin interface script files are retrieved from the app package and injected into the hosted web content. This is the simplest mode and requires no changes to the hosted site making possible the use of plugins even in sites that you don't control.
 
-Client mode is enabled by adding an **mjs_cordova** section to the manifest and setting its **plugin_mode** to _client_.
+Client mode is enabled by adding an **mjs_cordova** section to the manifest and setting its **plugin_mode** to _client_. This is the default mode.
 
 ``` JSON
 ...
@@ -262,7 +255,7 @@ The following API access rules enable the Cordova runtime for all pages in '_htt
 ## Quick Start
 
 Here's a quick list of steps to start playing with this feature.
-> **Note:** The plugin support is part of [ManifoldCordova](https://github.com/manifoldjs/ManifoldCordova) (cordova-plugin-hostedwebapp), so the following information applies to Cordova projects in general. You can also generate a project with [ManifoldJS](https://github.com/manifoldjs/ManifoldJS) and work in its **_cordova_** folder, in which case you should skip the first three steps.
+> **Note:** The plugin support is part of [ManifoldCordova](https://github.com/manifoldjs/ManifoldCordova) (cordova-plugin-hostedwebapp), so the following information applies to Cordova projects in general. You can also generate a project with [ManifoldJS](https://github.com/manifoldjs/ManifoldJS) and work in its **_cordova_** folder, in which case you should skip the steps that create the app and add the hosted web app plugin.
 
 1. Create a new Cordova project.
   ```
@@ -287,17 +280,11 @@ Here's a quick list of steps to start playing with this feature.
   cordova platform add android ios windows
   ```
 
-1. If you started with an app generated with ManifoldJS instead of creating a new app with Cordova, you will first need to remove ManifoldCordova in order to update it.
+1. Add the updated ManifoldCordova plugin.
   ```
-  cordova plugin remove cordova-plugin-hostedwebapp
+  cordova plugin add cordova-plugin-hostedwebapp
   ```
-  > **Note:** This step is temporary and applies only to ManifoldJS generated projects until the tool is updated to use the new version of the plugin.
-
-1. Add the updated ManifoldCordova plugin from its current Github repository branch (v0.2.0).
-  ```
-  cordova plugin add https://github.com/manifoldjs/ManifoldCordova.git#v0.2.0
-  ```
-  > **Note:** This location contains the updated code and is TEMPORARY. Once the updated plugin is published, you will be able to use _cordova plugin add cordova-plugin-hostedwebapp_ instead.
+  > **Note:** This step is not required if you start with an app generated with ManifoldJS.
 
 1. Add the dialogs plugin to the project.
   ```
