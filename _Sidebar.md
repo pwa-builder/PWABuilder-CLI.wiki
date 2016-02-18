@@ -6,4 +6,4 @@
 
 - [Using Cordova Plugins](Using Cordova Plugins in Hosted Web Apps)
 
-[Build your own platform for Manifoldjs]()
+[Build your own platform for Manifoldjs](Building a Custom Platform for Manifoldjs)
