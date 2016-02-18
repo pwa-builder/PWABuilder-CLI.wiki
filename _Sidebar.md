@@ -10,4 +10,4 @@
 
 [Using import scripts (script injection)](https://github.com/manifoldjs/ManifoldJS/wiki/Using%20Cordova%20Plugins%20in%20Hosted%20Web%20Apps#importing-scripts)
 
-[Using Extended Scope]()
+[Using Extended Scope](Using Extended Scope)
