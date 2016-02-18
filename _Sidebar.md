@@ -7,3 +7,5 @@
 - [Using Cordova Plugins](Using Cordova Plugins in Hosted Web Apps)
 
 [Build your own platform for Manifoldjs](Building a Custom Platform for Manifoldjs)
+
+[Using import scripts (script injection)](https://github.com/manifoldjs/ManifoldJS/wiki/Using%20Cordova%20Plugins%20in%20Hosted%20Web%20Apps#importing-scripts)
