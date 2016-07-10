@@ -15,18 +15,21 @@ _allowForWebOnly_ access types.
 If a rule omits the **access** attribute, it will grant the most privileged level of API access available in the platforms for which it applies. Similarly, if **platform** is 
 left unspecified, the rule applies in every platform.
 
-#### W3C manifest
+For example, the following W3C manifest enables API access to the pages in the *http://bancocontoso.azurewebsites.net/* site.
+
+**W3C manifest**
 ``` JSON
 ...
 "mjs_api_access": [
   { "match": "*://bancocontoso.azurewebsites.net/*", "access": "all", "platform": "windows10" }
-  { "match": "*://bancocontoso.azurewebsites.net/assets/*", "access": "allowForWebOnly", "platform": "windows10" }
   { "match": "http://bancocontoso.azurewebsites.net/*", "access": "cordova", "platform": "ios,windows,android" },
 ]
 ...
 ```
 
-#### APPX manifest
+When ManifoldJS processes the W3C manifest, it will update the ApplicationContentUriRules as follows:
+
+**APPX manifest**
 ``` XML
 <?xml version="1.0" encoding="utf-8"?>
 <Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
@@ -55,7 +58,7 @@ capability needed by the app. For a full list of capabilities, see [App capabili
 
 For example, the following specifies that the app requires access to the pictures and videos libraries, the contacts list, and the camera. 
 
-#### W3C manifest
+**W3C manifest**
 ``` JSON
 {
     "start_url": "http://bancocontoso.azurewebsites.net",
@@ -72,7 +75,7 @@ For example, the following specifies that the app requires access to the picture
 
 When ManifoldJS processes the W3C manifest, it translates any capabilities it finds to corresponding elements in the Windows 10 app manifest file (APPX). 
 
-#### APPX manifest
+**APPX manifest**
 ``` XML
 <?xml version="1.0" encoding="utf-8"?>
 <Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
@@ -94,7 +97,7 @@ When ManifoldJS processes the W3C manifest, it translates any capabilities it fi
 ## Example
 The following shows a script fragment that could be included as part of a site's script to access the Windows Runtime API and enumerate the files in the user's pictures library.
 
-#### Script fragment
+**Script fragment**
 ``` Javascript
 // use feature detection to determine whether the app is running in Windows
 if (window.Windows) {
@@ -111,7 +114,7 @@ if (window.Windows) {
 
 To enable the above script to run, the W3C manifest must be configured to enable runtime access to the page hosting the script and to specify the _picturesLibrary_ capability.
 
-#### W3C manifest
+**W3C manifest**
 ``` JSON
 ...
   "start_url": "http://yoursite.com/",
