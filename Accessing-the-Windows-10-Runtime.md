@@ -27,7 +27,7 @@ For example, the following W3C manifest enables API access to the pages in the *
 ...
 ```
 
-When ManifoldJS processes the W3C manifest, it will update the ApplicationContentUriRules as follows:
+When ManifoldJS processes the W3C manifest, it will update the ApplicationContentUriRules section of the Windows 10 app manifest as follows:
 
 **APPX manifest**
 ``` XML
