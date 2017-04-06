@@ -1,5 +1,5 @@
 
-##What does it take to add my own platform?
+## What does it take to add my own platform?
 To get an idea of what you need to do, or can do with a ManifoldJS platform, you can crack open the npm of any of our existing platforms.  Each existing platform is rebuilt using our "folds" system, so they all follow the same construct.  From a high level, your fold needs to contain these few components:
 
 1. Any assets that need to be included in your package (such as default icon images, or offline files)
@@ -25,10 +25,10 @@ You'll see the files we need are already there waiting to be completed.  Before 
 
 It's a good idea to settle on your naming ahead of time so you use the same platform name everywhere.  Also, try to pick a platform name that others will not try to use, we don't do any conflict management for platform names, the last one installed always wins.  In this case, I've chosen the platform name "office".
 
-###Housekeeping 
+### Housekeeping 
 Next, you'll want to take care of housekeeping files like your package.json, your readme, license and the fun stuff like that.  It's again a good idea to do this up front, and be consistent about your naming.
 
-###Know what you want to go
+### Know what you want to go
 In my scenario, I'm going to end with folder named "office" that contains two files.  The first is an icon suitable for pinning to a office app bar, the second is an XML manifest with values pulled from my W3C manifest.  My end Manifest should look like this:
 
 ```
@@ -59,7 +59,7 @@ In my scenario, I'm going to end with folder named "office" that contains two fi
 </OfficeApp> 
 ```
 
-###Update my Srawman
+### Update my Srawman
 You can do about anything you want in each of these file, but I suggest you start with the srawman (this is a template for your platform), and read through the programmatic step suggested in the strawman. From a high level, this is what you'll want to accomplish with each of these files:
 
 - constants.js: you'll want to add any constants that are referenced across files here. Things like the platform name and version are good to keep in this file.
@@ -69,7 +69,7 @@ You can do about anything you want in each of these file, but I suggest you star
 - assets:   This will be items you want to use in your new app.  Default images, offline content or even manifest templates can be stored here.
 - docs:  It's important to guide the user to submitting the app, use this document (which will be copied into the root folder of each app that is generated) to instruct them on submitting an app the store.
 
-##Adding your platform to ManifoldJS
+## Adding your platform to ManifoldJS
 
 Once you've build your new platform, you'll want to publish it for others to use. Platforms can be loaded from a local folder, but we recommend distributing via a git repo or npm package instead.  Adding your new platform to ManifoldJS is quite simple:
 
